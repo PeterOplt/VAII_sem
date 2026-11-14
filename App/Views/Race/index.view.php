@@ -20,6 +20,7 @@
                 <th>Location</th>
                 <th>Circuit</th>
                 <th>Laps</th>
+                <th>Tipy</th>
                 <th class="text-end text-nowrap">Actions</th>
             </tr>
             </thead>
@@ -31,6 +32,7 @@
                     <td><?= e($race->getLocation()) ?></td>
                     <td><?= e($race->getCircuitName()) ?></td>
                     <td><?= e($race->getLaps()) ?></td>
+                    <td><?= count($race->getPredictions()) ?></td>
                     <td class="text-end text-nowrap">
                         <a class="btn btn-sm btn-primary"
                            href="<?= e($link->url('race.edit', ['id' => $race->getId()])) ?>">Upraviť</a>
