@@ -15,7 +15,7 @@ class Prediction extends Model
     protected ?int $pointsEarned = 0;
     protected ?string $createdAt = null;
 
-    protected static ?array $fillable = ['predictedP1DriverId', 'predictedP2DriverId', 'predictedP3DriverId', 'raceId'];
+    protected static ?array $fillable = ['predictedP1DriverId', 'predictedP2DriverId', 'predictedP3DriverId', 'raceId', 'cratedAt'];
 
     public function getId(): ?int
     {

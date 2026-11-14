@@ -60,7 +60,10 @@
                             <label for="race-selected" class="form-label small text-uppercase fw-bold text-body-secondary">Zvoľ pretek:</label>
                             <select class="form-select" id="race-selected" name="raceId">
                                 <?php foreach ($races as $race): ?>
-                                    <option value="<?= $race->getId() ?>"><?= e($race->getName()) ?></option>
+                                    <option value="<?= $race->getId() ?>"
+                                        <?= $race->getId() === $editing->getRaceId() ? 'selected' : '' ?>>
+                                        <?= e($race->getName()) ?>
+                                    </option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -122,7 +125,7 @@
                     <ul class="list-group list-group-flush">
                         <?php foreach ($drivers as $driver): ?>
                             <li class="list-group-item bg-transparent"><?=
-                                e($driver->getFullName() . ' (' . $driver->getTeam()->getName() . ')'
+                                e($driver->getFullName() . ' (' . $driver->getTeam()?->getName() . ')'
                                 ) ?></li>
                         <?php endforeach; ?>
 

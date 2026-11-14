@@ -17,7 +17,14 @@ class FantasyController extends BaseController
         $error = $session->get('predictionError');
         $session->remove('predictionError');
         $editId = (int)$request->value('edit');
-        $editing = $editId > 0 ? $this->findOwnPrediction($editId) : new Prediction();
+        $editing = new Prediction();
+        if ($editId > 0) {
+            $found = $this->findOwnPrediction($editId);
+            if (!$found->getRace()->raceEnded()) {
+                $editing = $found;
+            }
+        }
+
         return $this->html($this->viewData() + ['error' => $error , 'editing' => $editing]);
     }
 
@@ -48,19 +55,12 @@ class FantasyController extends BaseController
         return $this->redirect($this->url('fantasy.index'));
     }
 
-    public function edit(Request $request): Response
-    {
-        $predictionId = (int)$request->value('edit');
-        $prediction = $predictionId > 0 ? $this->findOwnPrediction($predictionId) : new Prediction();
-        $prediction->setCreatedAt(date('Y-m-d H:i:s'));
-        return $this->html($this->viewData() + ['prediction' => $prediction]);
-    }
     public function save(Request $request): Response
     {
         if(!$request->isPost()) {
             throw new HttpException(405, 'Method not allowed');
         }
-        $prediction = (int)$request->value('id') > 0 ? $this->findOwnPrediction($request->value('id')) : new Prediction();
+        $prediction = (int)$request->value('id') > 0 ? $this->findOwnPrediction((int)$request->value('id')) : new Prediction();
         $prediction->setFromRequest($request);
         $prediction->setUserId($this->getCurrentUserId());
 
@@ -68,7 +68,7 @@ class FantasyController extends BaseController
         $error = null;
         $race = Race::getOne($prediction->getRaceId());
         if ($race === null) {
-            $error = 'Predikcia sa nedá uložiť, pretože preteky neexistuju.';
+            $error = 'Predikcia sa nedá uložiť, pretože preteky neexistujú.';
         } else if($race->raceEnded()) {
             $error = 'Predikcia sa nedá uložiť, pretože preteky už prebehli.';
         } else if (!$prediction->hasValidDrivers()) {
