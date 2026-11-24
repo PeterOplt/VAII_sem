@@ -12,29 +12,29 @@
 <div class="vstack gap-4 py-5">
     <section class="card f1-karta">
         <div class="card-body p-4 position-relative z-1">
-            <h2 class="f1-font text-uppercase fs-3 karta-nadpis">Do uzávierky tipov zostáva:</h2>
+            <h2 class="f1-font text-uppercase fs-3 karta-nadpis">Do uzávierky tipov na <span id="race-title"></span> zostáva: </h2>
             <div class="row row-cols-2 row-cols-md-4 g-3">
                 <div class="col">
                     <div class="border rounded p-3 text-center">
-                        <div class="display-4 fw-bold lh-1 text-danger f1-font">03</div>
+                        <div class="display-4 fw-bold lh-1 text-danger f1-font" id="countdown-days">--</div>
                         <div class="small text-uppercase fw-bold text-body-secondary mt-2">Dni</div>
                     </div>
                 </div>
                 <div class="col">
                     <div class="border rounded p-3 text-center">
-                        <div class="display-4 fw-bold lh-1 text-danger f1-font">15</div>
+                        <div class="display-4 fw-bold lh-1 text-danger f1-font" id="countdown-hours">--</div>
                         <div class="small text-uppercase fw-bold text-body-secondary mt-2">Hodín</div>
                     </div>
                 </div>
                 <div class="col">
                     <div class="border rounded p-3 text-center">
-                        <div class="display-4 fw-bold lh-1 text-danger f1-font">55</div>
+                        <div class="display-4 fw-bold lh-1 text-danger f1-font" id="countdown-minutes">--</div>
                         <div class="small text-uppercase fw-bold text-body-secondary mt-2">Minút</div>
                     </div>
                 </div>
                 <div class="col">
                     <div class="border rounded p-3 text-center">
-                        <div class="display-4 fw-bold lh-1 text-danger f1-font">19</div>
+                        <div class="display-4 fw-bold lh-1 text-danger f1-font" id="countdown-seconds">--</div>
                         <div class="small text-uppercase fw-bold text-body-secondary mt-2">Sekúnd</div>
                     </div>
                 </div>
@@ -60,7 +60,7 @@
                             <label for="race-selected" class="form-label small text-uppercase fw-bold text-body-secondary">Zvoľ pretek:</label>
                             <select class="form-select" id="race-selected" name="raceId">
                                 <?php foreach ($races as $race): ?>
-                                    <option value="<?= $race->getId() ?>"
+                                    <option value="<?= $race->getId() ?>" data-deadline="<?= date('c', strtotime($race->getRaceDate())) ?>"
                                         <?= $race->getId() === $editing->getRaceId() ? 'selected' : '' ?>>
                                         <?= e($race->getName()) ?>
                                     </option>
@@ -109,7 +109,7 @@
                             </select>
                         </div>
 
-                        <button type="submit" class="btn btn-danger w-100 text-uppercase fw-bold "><?= $editing->getId() > 0 ? 'Upraviť tip' : 'Uložiť tip' ?></button>
+                        <button type="submit" class="btn btn-danger w-100 text-uppercase fw-bold" id="edit-button"><?= $editing->getId() > 0 ? 'Upraviť tip' : 'Uložiť tip' ?></button>
                         <?php if ($editing->getId()) : ?>
                             <a href="<?= e($link->url('fantasy.index')) ?>" class="btn btn-outline-light w-100 text-uppercase fw-bold mt-2">Zrušiť úpravu</a>
                         <?php endif; ?>
