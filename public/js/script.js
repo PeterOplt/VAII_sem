@@ -9,6 +9,7 @@ class Countdown {
     start(deadlineText) {
         this.stop();
         this.deadline = new Date(deadlineText);
+        this.deadline -= 10 * 60 * 1000;
         if(isNaN(this.deadline)) {
             this.renderEmpty();
             return;
@@ -69,7 +70,6 @@ function initializeCountdown() {
         seconds: document.getElementById('countdown-seconds')
     }, () => {
         editButton.disabled = true;
-        title.textContent += '  (uzávierka prebehla)';
     });
 
     const update = () => {
@@ -86,4 +86,72 @@ function initializeCountdown() {
     update();
 }
 
+class PodiumPicker {
+    constructor(selects, onChange) {
+        this.selects = selects;
+        this.onChange = onChange;
+
+        this.selects.forEach(select => {
+            select.addEventListener('change', () => this.refresh());
+        });
+    }
+
+    getSelectedIds() {
+        return this.selects.filter(select => select.value !== '').map(select => select.value);
+    }
+
+    getSelectedOptions() {
+        return this.selects.map(select => select.selectedOptions[0]);
+    }
+    refresh() {
+        const selectedIds = this.getSelectedIds();
+        this.selects.forEach(select => {
+            Array.from(select.options).forEach(option => {
+                if (option.value === '') return;
+                option.disabled = selectedIds.includes(option.value) && select.value !== option.value;
+            });
+        });
+        this.onChange(this.getSelectedOptions());
+    }
+}
+
+class PodiumPreview {
+    constructor(container) {
+        this.container = container;
+    }
+
+    createRow(position, option) {
+        const row = document.createElement('div');
+        if (!option || option.value === '') {
+            row.textContent = `P${position}: Nepredpovedané`;
+        } else {
+            row.textContent = `P${position}: ${option.textContent.trim()} (${option.dataset.team || 'bez tímu'})`;
+        }
+        return row;
+    }
+
+    render(options) {
+        this.container.replaceChildren();
+        options.forEach((option, index) => {
+            const row = this.createRow(index + 1, option);
+            this.container.appendChild(row);
+        });
+    }
+}
+function initializePodiumPicker() {
+   const predictedP1 = document.getElementById('p1-select');
+   const predictedP2 = document.getElementById('p2-select');
+   const predictedP3 = document.getElementById('p3-select');
+   const selects = [predictedP1, predictedP2, predictedP3];
+
+   if (selects.some(select => select === null)) return;
+
+   const preview = new PodiumPreview(document.getElementById('selected-podium'));
+   const picker = new PodiumPicker(selects, options => preview.render(options));
+
+   picker.refresh();
+}
+
+
 document.addEventListener('DOMContentLoaded', initializeCountdown);
+document.addEventListener('DOMContentLoaded', initializePodiumPicker);

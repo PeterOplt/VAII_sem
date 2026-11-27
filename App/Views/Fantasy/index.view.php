@@ -53,6 +53,8 @@
                             <?= e($error) ?>
                         </div>
                     <?php endif; ?>
+
+                    <div class="alert alert-danger d-none" role="alert" id="error-message"></div>
                     <form action="<?php echo e($link->url('fantasy.save')) ?>" method="post">
                         <input type="hidden" name="id" value="<?= e($editing->getId()) ?>">
 
@@ -68,15 +70,13 @@
                             </select>
                         </div>
 
-
-
                         <div class="mb-3">
                             <label for="p1-select" class="form-label small text-uppercase fw-bold text-body-secondary">P1:</label>
                             <select class="form-select" id="p1-select" name="predictedP1DriverId">
                                 <option value="" disabled <?= $editing->getPredictedP1DriverId() === null ? 'selected' : '' ?>>Zvoľ jazdca</option>
                                 <?php foreach ($drivers as $driver): ?>
                                     <option value="<?= $driver->getId() ?>"
-                                        <?= $driver->getId() === $editing->getPredictedP1DriverId() ? 'selected' : '' ?>>
+                                        <?= $driver->getId() === $editing->getPredictedP1DriverId() ? 'selected' : '' ?> data-team="<?= e($driver->getTeam()?->getName()) ?>">
                                         <?= e($driver->getFullName()) ?>
                                     </option>
                                 <?php endforeach; ?>
@@ -89,7 +89,7 @@
                                 <option value="" disabled <?= $editing->getPredictedP2DriverId() === null ? 'selected' : '' ?>>Zvoľ jazdca</option>
                                 <?php foreach ($drivers as $driver): ?>
                                     <option value="<?= $driver->getId() ?>"
-                                        <?= $driver->getId() === $editing->getPredictedP2DriverId() ? 'selected' : '' ?>>
+                                        <?= $driver->getId() === $editing->getPredictedP2DriverId() ? 'selected' : '' ?> data-team="<?= e($driver->getTeam()?->getName()) ?>">
                                         <?= e($driver->getFullName()) ?>
                                     </option>
                                 <?php endforeach; ?>
@@ -102,7 +102,7 @@
                                 <option value="" disabled <?= $editing->getPredictedP3DriverId() === null ? 'selected' : '' ?>>Zvoľ jazdca</option>
                                 <?php foreach ($drivers as $driver): ?>
                                     <option value="<?= $driver->getId() ?>"
-                                        <?= $driver->getId() === $editing->getPredictedP3DriverId() ? 'selected' : '' ?>>
+                                        <?= $driver->getId() === $editing->getPredictedP3DriverId() ? 'selected' : '' ?> data-team="<?= e($driver->getTeam()?->getName()) ?>">
                                         <?= e($driver->getFullName()) ?>
                                     </option>
                                 <?php endforeach; ?>
@@ -114,8 +114,16 @@
                             <a href="<?= e($link->url('fantasy.index')) ?>" class="btn btn-outline-light w-100 text-uppercase fw-bold mt-2">Zrušiť úpravu</a>
                         <?php endif; ?>
                     </form>
+
+                    <div id="selected-podium">
+
+                    </div>
                 </div>
+
+
             </article>
+
+
         </div>
 
         <div class="col-12 col-lg-4">
