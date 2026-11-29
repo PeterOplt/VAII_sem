@@ -20,7 +20,7 @@ class FantasyController extends BaseController
         $editing = new Prediction();
         if ($editId > 0) {
             $found = $this->findOwnPrediction($editId);
-            if (!$found->getRace()->raceEnded()) {
+            if (!$found->getRace()->predictionClosed()) {
                 $editing = $found;
             }
         }
@@ -30,7 +30,7 @@ class FantasyController extends BaseController
 
     private function viewData(): array
     {
-        $races = Race::getAll('raceDate > ?', [date('Y-m-d H:i:s')], 'raceDate ASC');
+        $races = Race::getAll('raceDate > ?', [date('Y-m-d H:i:s' , time() + Race::DEADLINE_DIFF)], 'raceDate ASC');
         $drivers = Driver::getAll(null,[], 'lastName ASC');
         $predictions = Prediction::getAll('userId = ?', [$this->getCurrentUserId()], 'createdAt DESC');
 
@@ -47,8 +47,8 @@ class FantasyController extends BaseController
         }
         $prediction = $this->findOwnPrediction((int)$request->value('id'));
 
-        if ($prediction->getRace()?->raceEnded()) {
-            throw new HttpException(400, 'Predikcia sa nedá zmazať, pretože preteky už prebehli.');
+        if ($prediction->getRace()?->predictionClosed()) {
+            throw new HttpException(400, 'Predikcia sa nedá zmazať.');
         }
 
         $prediction->delete();
@@ -69,8 +69,8 @@ class FantasyController extends BaseController
         $race = Race::getOne($prediction->getRaceId());
         if ($race === null) {
             $error = 'Predikcia sa nedá uložiť, pretože preteky neexistujú.';
-        } else if($race->raceEnded()) {
-            $error = 'Predikcia sa nedá uložiť, pretože preteky už prebehli.';
+        } else if($race->predictionClosed()) {
+            $error = 'Predikcia sa nedá uložiť, pretože predikcie sú uzatvorené.';
         } else if (!$prediction->hasValidDrivers()) {
             $error = 'Vyber troch rôznych jazdcov';
         } else {

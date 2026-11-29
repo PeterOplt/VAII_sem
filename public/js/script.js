@@ -9,7 +9,6 @@ class Countdown {
     start(deadlineText) {
         this.stop();
         this.deadline = new Date(deadlineText);
-        this.deadline -= 10 * 60 * 1000;
         if(isNaN(this.deadline)) {
             this.renderEmpty();
             return;

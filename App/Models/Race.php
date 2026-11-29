@@ -6,6 +6,8 @@ use Framework\Core\Model;
 
 class Race extends Model
 {
+    const DEADLINE_DIFF = 600;
+
     protected ?int $id = null;
     protected ?string $name = null;
     protected ?string $country = null;
@@ -137,6 +139,22 @@ class Race extends Model
         $this->resultP3DriverId = $resultP3DriverId;
     }
 
+    public function getDeadline(): ?int
+    {
+        if ($this->raceDate === null) {
+            return null;
+        }
+        return $deadlineTimestamp = strtotime($this->raceDate) - self::DEADLINE_DIFF;
+    }
+
+    public function predictionClosed(): bool
+    {
+        $deadline = $this->getDeadline();
+        if ($deadline === null) {
+            return false;
+        }
+        return $deadline < time();
+    }
     public function raceEnded(): bool
     {
         return $this->raceDate < date('Y-m-d H:i:s');

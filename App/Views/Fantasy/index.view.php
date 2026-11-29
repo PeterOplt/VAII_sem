@@ -62,7 +62,7 @@
                             <label for="race-selected" class="form-label small text-uppercase fw-bold text-body-secondary">Zvoľ pretek:</label>
                             <select class="form-select" id="race-selected" name="raceId">
                                 <?php foreach ($races as $race): ?>
-                                    <option value="<?= $race->getId() ?>" data-deadline="<?= date('c', strtotime($race->getRaceDate())) ?>"
+                                    <option value="<?= $race->getId() ?>" data-deadline="<?= date('c', $race->getDeadline()) ?>"
                                         <?= $race->getId() === $editing->getRaceId() ? 'selected' : '' ?>>
                                         <?= e($race->getName()) ?>
                                     </option>
@@ -211,7 +211,7 @@
                         <td class="text-success"><?= e($prediction->getPointsEarned()) ?></td>
                         <td><?= e(date('d.m.Y H:i',strtotime($prediction->getCreatedAt()))) ?></td>
                         <td class="text-end">
-                            <?php if (!$prediction->getRace()?->raceEnded()) : ?>
+                            <?php if (!$prediction->getRace()?->predictionClosed()) : ?>
                                 <a class="btn btn-sm btn-outline-light"
                                    href="<?= e($link->url('fantasy.index', ['edit' => $prediction->getId()])) ?>">Upraviť</a>
                                 <form method="post" action="<?= e($link->url('fantasy.delete')) ?>" class="d-inline">
