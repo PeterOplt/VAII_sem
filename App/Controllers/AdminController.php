@@ -19,7 +19,7 @@ class AdminController extends BaseController
     /**
      * Authorizes actions in this controller.
      *
-     * This method checks if the user is logged in, allowing or denying access to specific actions based
+     * This method checks if the user is ADMIN, allowing or denying access to specific actions based
      * on the authentication state.
      *
      * @param string $action The name of the action to authorize.
@@ -27,7 +27,7 @@ class AdminController extends BaseController
      */
     public function authorize(Request $request, string $action): bool
     {
-        return $this->user->isLoggedIn();
+        return $this->isAdmin();
     }
 
     /**
@@ -40,5 +40,10 @@ class AdminController extends BaseController
     public function index(Request $request): Response
     {
         return $this->html();
+    }
+
+    private function isAdmin(): bool
+    {
+        return $this->user->isLoggedIn() && $this->user->isAdmin();
     }
 }

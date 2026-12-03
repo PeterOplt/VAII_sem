@@ -11,6 +11,15 @@ use App\Models\Prediction;
 use Framework\Http\HttpException;
 class FantasyController extends BaseController
 {
+
+    public function authorize(Request $request, string $action): bool
+    {
+        return match ($action) {
+            'index', 'save', 'delete' => $this->user->isLoggedIn(),
+            default => false,
+        };
+    }
+
     public function index(Request $request): Response
     {
         $session = $this->app->getSession();

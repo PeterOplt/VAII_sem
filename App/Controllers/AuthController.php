@@ -45,6 +45,9 @@ class AuthController extends BaseController
      */
     public function login(Request $request): Response
     {
+        if($this->app->getAppUser()->isLoggedIn()) {
+            return $this->redirect($this->url('home.index'));
+        }
         $logged = null;
         if ($request->hasValue('submit')) {
             $logged = $this->app->getAuthenticator()->login($request->value('username'), $request->value('password'));

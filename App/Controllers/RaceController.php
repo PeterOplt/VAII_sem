@@ -13,7 +13,7 @@ class RaceController extends BaseController
 
     public function authorize(Request $request, string $action): bool
     {
-        return $this->user->isLoggedIn();
+        return $this->isAdmin();
     }
 
     public function index(Request $request): Response
@@ -69,5 +69,10 @@ class RaceController extends BaseController
             throw new HttpException(404, 'Race not found');
         }
         return $race;
+    }
+
+    private function isAdmin(): bool
+    {
+        return $this->user->isLoggedIn() && $this->user->isAdmin();
     }
 }
