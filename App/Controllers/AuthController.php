@@ -49,7 +49,9 @@ class AuthController extends BaseController
         if ($request->hasValue('submit')) {
             $logged = $this->app->getAuthenticator()->login($request->value('username'), $request->value('password'));
             if ($logged) {
-                return $this->redirect($this->url("admin.index"));
+                $newUser = $this->app->getAppUser();
+                $page = $newUser->isAdmin() ? "admin.index" : "home.index";
+                return $this->redirect($this->url($page));
             }
         }
 
