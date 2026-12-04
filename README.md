@@ -10,17 +10,38 @@ Aplikácia slúži ako komplexný informačný portál, osobný kalendár a inte
 Registrovaným používateľom aplikácia ponúka rozšírené personalizované funkcie, najmä zapojenie sa do interaktívnej Fantasy ligy. Používatelia môžu pred každými pretekmi natipovať umiestnenie na pódiu (1., 2. a 3. miesto) a na základe reálnych výsledkov získavať body do celkovej tabuľky lídrov. Taktiež si môžu spravovať vlastný zoznam obľúbených jazdcov a prispôsobovať svoj používateľský profil. Správca systému má k dispozícii administrátorské rozhranie na spravovanie celého kalendára pretekov, spracovanie a zadávanie reálnych výsledkov a správu používateľských účtov.
 
 ## Role v projekte
-Návštevník : Neoverený používateľ, ktorý si môže prehliadať verejný kalendár pretekov, profily jazdcov, tímov a verejnú rebríčkovú tabuľku hráčov vo Fantasy lige.
+Návštevník : Neoverený používateľ, ktorý si môže prehliadať verejný kalendár pretekov, profily jazdcov, tímov a verejnú rebríčkovú tabuľku hráčov vo Fantasy lige (na domovskej stránke).
 
 Registrovaný používateľ: Má všetky oprávnenia návštevníka. Zodpovedá za správu svojho profilu (zmena údajov, nahratie avataru), spravuje svoj zoznam obľúbených jazdcov a aktívne sa zapája do Fantasy ligy vytváraním alebo úpravou svojich tipov pred začiatkom pretekov.
 
 Správca : Má plné oprávnenia nad systémom. Zodpovedá za správu databázy pretekov a jazdcov (vytváranie, úprava, mazanie), zadáva oficiálne výsledky po skončení pretekov (čím sa automaticky prepočítajú body vo Fantasy lige) a spravuje používateľské účty.
 
+## Testovacie účty
+Na overenie autentifikácie a autorizácie slúžia nasledujúce testovacie účty (sú súčasťou dumpu databázy v `docker/sql`). Ide výlučne o testovacie prihlasovacie údaje. Heslá sú v databáze uložené iba ako hash (bcrypt, funkcia `password_hash`).
+
+| Používateľské meno | Heslo | Rola | Na čo slúži |
+|---|---|---|---|
+| `admin` | `admin123` | Správca (`admin`) | Prístup do administrátorskej zóny a správa pretekov (vytvorenie, úprava, mazanie). |
+| `peter` | `heslo123` | Registrovaný používateľ (`user`) | Tipovanie vo Fantasy lige, úprava a mazanie vlastných tipov. |
+| `lucia` | `heslo123` | Registrovaný používateľ (`user`) | Druhý bežný účet na overenie, že používateľ nevidí ani neupraví cudzie tipy. |
+| `alex` | `heslo123` | Registrovaný používateľ (`user`) | Ďalší bežný účet s tipmi v databáze. |
+
+Prihlásenie je dostupné cez odkaz „Log in“ v navigácii (`?c=auth&a=login`), odhlásenie cez menu s menom používateľa (položka „Log out“).
+
+## Prístupové práva
+| Časť aplikácie | Návštevník | Registrovaný používateľ | Správca |
+|---|---|---|---|
+| Domov (vrátane rebríčka), Kalendár, Jazdci | ✅ | ✅ | ✅ |
+| Fantasy liga – tipovanie a história tipov | ❌ presmerovanie na prihlásenie | ✅ iba vlastné tipy | ✅ iba vlastné tipy |
+| Administrátorská zóna a správa pretekov | ❌ presmerovanie na prihlásenie | ❌ chyba 403 | ✅ |
+
+Oprávnenia sa kontrolujú na strane servera v metóde `authorize()` jednotlivých controllerov, takže platia aj pri priamom zadaní URL adresy. Skrytie odkazov v navigácii je iba doplnok.
+
 ## Prípady použitia podľa rolí
 * **Návštevník:**
     * Vyhľadá a vyfiltruje nadchádzajúce alebo odjazdené preteky podľa dátumu alebo krajiny.
     * Zobrazí detail konkrétneho okruhu, profil jazdca a tímu.
-    * Zobrazí verejnú tabuľku výsledkov a poradia vo Fantasy lige.
+    * Zobrazí verejnú tabuľku poradia hráčov Fantasy ligy na domovskej stránke.
 * **Registrovaný používateľ:**
     * Upraví svoje profilové údaje a nahrá svoj profilový obrázok.
     * Pridá si jazdca do zoznamu obľúbených alebo ho z neho odoberie.
@@ -54,8 +75,8 @@ Správca : Má plné oprávnenia nad systémom. Zodpovedá za správu databázy 
 * **User – Driver (Vzťah M:N – Obľúbení jazdci):** Používateľ si môže označiť viacerých obľúbených jazdcov a jazdec môže byť v obľúbených u viacerých používateľov (realizované cez asociačnú tabuľku user_favorite_drivers)
 
 ## Hlavné stránky aplikácie
-1. **Domovská stránka (Prehľad & Kalendár):** Zobrazenie kalendára pretekov s odpočítavaním času do štartu najbližšej Veľkej ceny a s rýchlym odkazom na zadanie tipu.
-2. **Fantasy Liga (Tipovanie & Rebríček):** Stránka s formulárom pre výber pódia (P1, P2, P3) pre nadchádzajúce preteky a celkovou tabuľkou hráčov zoradených podľa počtu získaných bodov.
+1. **Domovská stránka (Prehľad, Kalendár & Rebríček):** Zobrazenie kalendára pretekov s odpočítavaním času do štartu najbližšej Veľkej ceny, s rýchlym odkazom na zadanie tipu a s verejným rebríčkom hráčov Fantasy ligy zoradených podľa počtu získaných bodov.
+2. **Fantasy Liga (Tipovanie):** Stránka dostupná iba pre prihlásených používateľov s formulárom pre výber pódia (P1, P2, P3) pre nadchádzajúce preteky a s históriou vlastných tipov.
 3. **Zoznam a detail jazdcov/tímov:** Prehľadový katalóg všetkých jazdcov a tímov s možnosťou filtrovania a vyhľadávania a tlačidlom na pridanie do obľúbených.
 4. **Profil používateľa:** Osobné rozhranie prihláseného používateľa so zoznamom obľúbených jazdcov, históriou jeho tipov a možnosťou uploadu profilového obrázka alebo zmeny hesla.
 5. **Administrátorská zóna:** Stránka určená pre správcu na kompletné spravovanie kalendára (CRUD Race), správy jazdcov (CRUD Driver) a zadávanie alebo synchronizáciu reálnych výsledkov pretekov na vyhodnotenie Fantasy ligy.
