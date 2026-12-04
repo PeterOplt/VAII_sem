@@ -111,6 +111,11 @@ class User extends Model implements IIdentity
         return $users[0] ?? null;
     }
 
+    public static function getTopUsers(int $limit = 10): array
+    {
+        return self::getAll('role = ?', [self::ROLE_USER], '`totalPoints` DESC', $limit);
+    }
+
     /** @return Driver[] */
     public function getFavoriteDrivers(): array
     {

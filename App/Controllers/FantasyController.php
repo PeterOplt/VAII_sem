@@ -112,6 +112,6 @@ class FantasyController extends BaseController
 
     private function getCurrentUserId(): int
     {
-        return 4; // Replace with actual user ID retrieval logic
+        return $this->user->getIdentity()->getId();
     }
 }
