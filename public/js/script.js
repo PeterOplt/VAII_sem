@@ -152,5 +152,23 @@ function initializePodiumPicker() {
 }
 
 
+function initializePasswordMatch() {
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirm_password');
+    if (!password || !confirmPassword) {
+        return;
+    }
+
+    const check = () => {
+        confirmPassword.setCustomValidity(
+            password.value === confirmPassword.value ? '' : 'Heslá sa nezhodujú.'
+        );
+    };
+
+    password.addEventListener('input', check);
+    confirmPassword.addEventListener('input', check);
+}
+
 document.addEventListener('DOMContentLoaded', initializeCountdown);
 document.addEventListener('DOMContentLoaded', initializePodiumPicker);
+document.addEventListener('DOMContentLoaded', initializePasswordMatch);

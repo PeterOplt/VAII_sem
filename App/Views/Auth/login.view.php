@@ -33,6 +33,9 @@ $view->setLayout('auth');
                             </button>
                         </div>
                     </form>
+                    <p class="text-center mt-3 mb-0">
+                        Nemáš účet? <a href="<?= $link->url('auth.register') ?>">Zaregistruj sa</a>
+                    </p>
                 </div>
             </div>
         </div>

@@ -27,6 +27,7 @@ Na overenie autentifikácie a autorizácie slúžia nasledujúce testovacie úč
 | `alex` | `heslo123` | Registrovaný používateľ (`user`) | Ďalší bežný účet s tipmi v databáze. |
 
 Prihlásenie je dostupné cez odkaz „Log in“ v navigácii (`?c=auth&a=login`), odhlásenie cez menu s menom používateľa (položka „Log out“).
+Nový účet s rolou registrovaný používateľ (`user`) si môže vytvoriť ktokoľvek cez odkaz „Registrácia“ v navigácii alebo na prihlasovacej stránke (`?c=auth&a=register`). Po úspešnej registrácii je používateľ automaticky prihlásený. Rolu správcu sa registráciou získať nedá.
 
 ## Prístupové práva
 | Časť aplikácie | Návštevník | Registrovaný používateľ | Správca |
@@ -34,6 +35,7 @@ Prihlásenie je dostupné cez odkaz „Log in“ v navigácii (`?c=auth&a=login`
 | Domov (vrátane rebríčka), Kalendár, Jazdci | ✅ | ✅ | ✅ |
 | Fantasy liga – tipovanie a história tipov | ❌ presmerovanie na prihlásenie | ✅ iba vlastné tipy | ✅ iba vlastné tipy |
 | Administrátorská zóna a správa pretekov | ❌ presmerovanie na prihlásenie | ❌ chyba 403 | ✅ |
+| Prihlásenie a registrácia | ✅ | presmerovanie na Domov | presmerovanie na Domov |
 
 Oprávnenia sa kontrolujú na strane servera v metóde `authorize()` jednotlivých controllerov, takže platia aj pri priamom zadaní URL adresy. Skrytie odkazov v navigácii je iba doplnok.
 

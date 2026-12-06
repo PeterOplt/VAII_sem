@@ -53,14 +53,12 @@
                             <?= e($user->getName()) ?>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li>
-                                <a class="dropdown-item" href="<?= $link->url('profile.index') ?>">Settings</a>
-                            </li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li>
-                                <a class="dropdown-item" href="<?= $link->url('admin.index') ?>">Admin</a>
-                            </li>
-                            <li><hr class="dropdown-divider"></li>
+                            <?php if ($user->isAdmin()) { ?>
+                                <li>
+                                    <a class="dropdown-item" href="<?= $link->url('admin.index') ?>">Admin</a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                            <?php } ?>
                             <li>
                                 <a class="dropdown-item text-danger" href="<?= $link->url('auth.logout') ?>">Log out</a>
                             </li>
@@ -69,6 +67,9 @@
                 <?php } else { ?>
                     <li class="nav-item">
                         <a class="nav-link" href="<?= App\Configuration::LOGIN_URL ?>">Log in</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= $link->url('auth.register') ?>">Registrácia</a>
                     </li>
                 <?php } ?>
             </ul>
