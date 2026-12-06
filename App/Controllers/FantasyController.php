@@ -8,6 +8,7 @@ use Framework\Http\Responses\Response;
 use App\Models\Race;
 use App\Models\Driver;
 use App\Models\Prediction;
+use App\Models\User;
 use Framework\Http\HttpException;
 class FantasyController extends BaseController
 {
@@ -42,11 +43,14 @@ class FantasyController extends BaseController
         $races = Race::getAll('raceDate > ?', [date('Y-m-d H:i:s' , time() + Race::DEADLINE_DIFF)], 'raceDate ASC');
         $drivers = Driver::getAll(null,[], 'lastName ASC');
         $predictions = Prediction::getAll('userId = ?', [$this->getCurrentUserId()], 'createdAt DESC');
-
+        $topUsers = User::getTopUsers(5);
+        $currentUserId = $this->getCurrentUserId();
         return [
             'races' => $races,
             'drivers' => $drivers,
-            'predictions' => $predictions
+            'predictions' => $predictions,
+            'topUsers' => $topUsers,
+            'currentUserId' => $currentUserId
         ];
     }
 

@@ -5,6 +5,7 @@ namespace App\Controllers;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
+use App\Models\User;
 
 /**
  * Class HomeController
@@ -39,7 +40,8 @@ class HomeController extends BaseController
      */
     public function index(Request $request): Response
     {
-        return $this->html();
+        $topUsers = User::getTopUsers(5);
+        return $this->html(['topUsers' => $topUsers]);
     }
 
     /**

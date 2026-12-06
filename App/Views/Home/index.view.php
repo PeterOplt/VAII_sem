@@ -13,24 +13,24 @@
                 <div class="podciarknutie"></div>
 
                 <div>
-                    <p class="text-body-secondary">Top užívatelia:</p>
+                    <p class="text-body-secondary">Top používatelia:</p>
                     <?php if (empty($topUsers)): ?>
-                        <p class="text-body-secondary">Ešte nie su žiadné body.</p>
+                        <p class="text-body-secondary">Ešte nie sú žiadne body.</p>
                     <?php else: ?>
-                        <table class="table">
+                        <table class="table table-hover mb-0 priehladne">
                             <thead>
                             <tr>
                                 <th>#</th>
-                                <th>Používateľ</th>
+                                <th>Hráč</th>
                                 <th class="text-end">Body</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <?php foreach ($topUsers as $i => $user): ?>
+                            <?php foreach ($topUsers as $i => $player): ?>
                                 <tr>
                                     <td><?= $i + 1 ?>.</td>
-                                    <td><?= e($user->getName()) ?></td>
-                                    <td class="text-end"><?= $user->getTotalPoints() ?></td>
+                                    <td><?= e($player->getName()) ?></td>
+                                    <td class="text-end"><?= $player->getTotalPoints() ?></td>
                                 </tr>
                             <?php endforeach; ?>
                             </tbody>

@@ -6,7 +6,9 @@
 /** @var \App\Models\Driver[] $drivers */
 /** @var \App\Models\Prediction[] $predictions */
 /** @var string|null $error */
+/** @var int $currentUserId */
 /** @var \App\Models\Prediction $editing */
+/** @var \App\Models\User[] $topUsers */
 ?>
 
 <div class="vstack gap-4 py-5">
@@ -155,26 +157,13 @@
                         </tr>
                         </thead>
                         <tbody>
-                        <tr>
-                            <td>1.</td>
-                            <td>Alex_F1</td>
-                            <td class="text-end">142</td>
-                        </tr>
-                        <tr>
-                            <td>2.</td>
-                            <td>Peter_Oplt</td>
-                            <td class="text-end">128</td>
-                        </tr>
-                        <tr>
-                            <td>3.</td>
-                            <td>Lucia_F1</td>
-                            <td class="text-end">115</td>
-                        </tr>
-                        <tr>
-                            <td>4.</td>
-                            <td>FerrariFan</td>
-                            <td class="text-end">102</td>
-                        </tr>
+                        <?php foreach ($topUsers as $i => $player): ?>
+                            <tr class = <?= $player->getId() === $currentUserId ? 'table-danger' : '' ?>>
+                                <td><?= $i + 1 ?>.</td>
+                                <td><?= e($player->getName()) ?></td>
+                                <td class="text-end"><?= $player->getTotalPoints() ?></td>
+                            </tr>
+                        <?php endforeach; ?>
                         </tbody>
                     </table>
                 </div>
