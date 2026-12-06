@@ -160,8 +160,7 @@ INSERT INTO `users` (`id`, `username`, `email`, `passwordHash`, `role`, `totalPo
 (1,	'admin',	'admin@f1hub.sk',	'$2y$10$9NS2UNFOMFwhmS4WsClGIOaC.YAgZYPc8UglyUgf1JDnb7JO4zOBK',	'admin',	0,	NULL),
 (2,	'peter',	'peter@f1hub.sk',	'$2y$10$YPUjmDuE.z0nmWKL7p76C./htwR6Hv9UUMkU1/L.SAcElvPSFWll6',	'user',	62,	NULL),
 (3,	'lucia',	'lucia@f1hub.sk',	'$2y$10$YPUjmDuE.z0nmWKL7p76C./htwR6Hv9UUMkU1/L.SAcElvPSFWll6',	'user',	55,	NULL),
-(4,	'alex',	'alex@f1hub.sk',	'$2y$10$YPUjmDuE.z0nmWKL7p76C./htwR6Hv9UUMkU1/L.SAcElvPSFWll6',	'user',	33,	NULL),
-(5,	'František',	'frano@gmail.sk',	'$2y$12$SYOyPNGxMJPhZWsicjs6W.5akEkUI8sqpHHNHk6M4M.00Q1RSVVyC',	'user',	0,	NULL);
+(4,	'alex',	'alex@f1hub.sk',	'$2y$10$YPUjmDuE.z0nmWKL7p76C./htwR6Hv9UUMkU1/L.SAcElvPSFWll6',	'user',	33,	NULL);
 
 DROP TABLE IF EXISTS `user_favorite_drivers`;
 CREATE TABLE `user_favorite_drivers` (
