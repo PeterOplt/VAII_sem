@@ -6,7 +6,7 @@
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
 
-<div class="py-5">
+<div class="py-4 container flex-grow-1 d-flex flex-column justify-content-center">
     <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-5">
             <section class="card f1-karta">

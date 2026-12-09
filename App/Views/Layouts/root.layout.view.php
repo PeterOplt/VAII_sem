@@ -53,20 +53,27 @@
                             <?= e($user->getName()) ?>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <?php if ($user->isAdmin()) { ?>
-                                <li>
-                                    <a class="dropdown-item" href="<?= $link->url('admin.index') ?>">Admin</a>
-                                </li>
-                                <li><hr class="dropdown-divider"></li>
+                            <?php if ($user->isLoggedIn()) { ?>
+                                <?php if ($user->isAdmin()) { ?>
+                                    <li>
+                                        <a class="dropdown-item" href="<?= $link->url('admin.index') ?>">Admin</a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                <?php } else { ?>
+                                    <li>
+                                        <a class="dropdown-item" href="<?= $link->url('profile.index') ?>"><?= e(mb_strtoupper(($user->getName()))) ?></a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
                             <?php } ?>
                             <li>
-                                <a class="dropdown-item text-danger" href="<?= $link->url('auth.logout') ?>">Log out</a>
+                                <a class="dropdown-item text-danger" href="<?= $link->url('auth.logout') ?>">Odhlásiť sa</a>
                             </li>
+                            <?php } ?>
                         </ul>
                     </li>
                 <?php } else { ?>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= App\Configuration::LOGIN_URL ?>">Log in</a>
+                        <a class="nav-link" href="<?= $link->url('auth.login') ?>">Prihlásenie</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="<?= $link->url('auth.register') ?>">Registrácia</a>
@@ -76,7 +83,7 @@
         </div>
     </div>
 </nav>
-<main class="container-fluid">
+<main class="container-fluid flex-grow-1 d-flex flex-column">
     <?= $contentHTML ?>
 </main>
 
