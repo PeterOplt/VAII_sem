@@ -34,7 +34,7 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto ">
+            <ul class="navbar-nav d-flex align-items-sm-center ms-auto ">
                 <li class="nav-item">
                     <a class="nav-link" href="<?= $link->url('home.index') ?>">Domov</a>
                 </li>
@@ -49,7 +49,9 @@
                 </li>
                 <?php if ($user->isLoggedIn()) { ?>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link d-flex align-items-center dropdown-toggle gap-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="<?= e($user->getAvatarUrl()) ?>" alt="Avatar <?= e($user->getName()) ?>" class="nav-avatar">
+
                             <?= e($user->getName()) ?>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
