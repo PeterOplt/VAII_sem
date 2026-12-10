@@ -1,0 +1,4 @@
+public/uploads/*
+
+!public/uploads/avatars/avatar_peter.png
+!public/uploads/avatars/.gitkeep

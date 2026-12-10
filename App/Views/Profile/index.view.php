@@ -2,6 +2,7 @@
 
 /** @var \App\Models\User $user */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var  */
 
 ?>
 <div>

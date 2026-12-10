@@ -112,8 +112,6 @@ class FantasyController extends BaseController
         return $prediction;
     }
 
-    //TODO: nahradiť prihláseným userom
-
     private function getCurrentUserId(): int
     {
         return $this->user->getIdentity()->getId();

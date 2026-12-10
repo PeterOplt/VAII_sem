@@ -158,7 +158,7 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `username`, `email`, `passwordHash`, `role`, `totalPoints`, `avatarPath`) VALUES
 (1,	'admin',	'admin@f1hub.sk',	'$2y$10$9NS2UNFOMFwhmS4WsClGIOaC.YAgZYPc8UglyUgf1JDnb7JO4zOBK',	'admin',	0,	NULL),
-(2,	'peter',	'peter@f1hub.sk',	'$2y$10$YPUjmDuE.z0nmWKL7p76C./htwR6Hv9UUMkU1/L.SAcElvPSFWll6',	'user',	62,	NULL),
+(2,	'peter',	'peter@f1hub.sk',	'$2y$10$YPUjmDuE.z0nmWKL7p76C./htwR6Hv9UUMkU1/L.SAcElvPSFWll6',	'user',	62,	'avatar_peter.png'),
 (3,	'lucia',	'lucia@f1hub.sk',	'$2y$10$YPUjmDuE.z0nmWKL7p76C./htwR6Hv9UUMkU1/L.SAcElvPSFWll6',	'user',	55,	NULL),
 (4,	'alex',	'alex@f1hub.sk',	'$2y$10$YPUjmDuE.z0nmWKL7p76C./htwR6Hv9UUMkU1/L.SAcElvPSFWll6',	'user',	33,	NULL);
 

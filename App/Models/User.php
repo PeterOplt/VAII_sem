@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Configuration;
 use Framework\Core\IIdentity;
 use Framework\Core\Model;
 
@@ -120,5 +121,13 @@ class User extends Model implements IIdentity
     public function getFavoriteDrivers(): array
     {
         return UserFavoriteDriver::getDriversForUser($this->id);
+    }
+
+    public function getAvatarUrl(): string
+    {
+        if ($this->avatarPath ===null) {
+            return '/images/default_avatar.png';
+        }
+        return Configuration::UPLOAD_URL . 'avatars/' . $this->avatarPath;
     }
 }
