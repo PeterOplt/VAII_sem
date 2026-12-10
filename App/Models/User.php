@@ -125,7 +125,7 @@ class User extends Model implements IIdentity
 
     public function getAvatarUrl(): string
     {
-        if ($this->avatarPath ===null) {
+        if ($this->avatarPath === null) {
             return '/images/default_avatar.png';
         }
         return Configuration::UPLOAD_URL . 'avatars/' . $this->avatarPath;
