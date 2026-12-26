@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Services\AvatarStorage;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
@@ -26,5 +27,20 @@ class ProfileController extends BaseController
         return $this->html([
             'profileUser' => $profileUser,
         ]);
+    }
+
+    public function uploadAvatar(Request $request): Response
+    {
+        if(!$request->isPost()) {
+            throw new HttpException(405, 'Method not allowed');
+        }
+
+        $file = $request->file('avatar');
+        $error = (new AvatarStorage())->validate($file);
+        if ($error !== null) {
+            $this->app->getSession()->set('Avatarerror', $error);
+            return $this->redirect($this->url('home.index'));
+        }
+        return $this->redirect($this->url('profile.index'));
     }
 }
