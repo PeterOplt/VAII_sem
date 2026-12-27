@@ -12,6 +12,7 @@ class AvatarStorage
         'image/jpeg' => 'jpeg',
         'image/png' => 'png'
     ];
+    private const UPLOAD_DIR = Configuration::UPLOAD_DIR . 'avatars/';
 
     private function getType(UploadedFile $file): string
     {
@@ -46,10 +47,18 @@ class AvatarStorage
         $type = $this->getType($file);
         $sufix = self::ALLOWED_MIME_TYPES[$type];
         $fileName = bin2hex(random_bytes(16)) . '.' . $sufix;
-        $filePath = Configuration::UPLOAD_DIR . 'avatars/' . $fileName;
+        $filePath = self::UPLOAD_DIR . $fileName;
         if (!$file->store($filePath)) {
             throw new \RuntimeException('Failed to store the uploaded file.');
         }
         return $fileName;
+    }
+
+    public function delete(string $fileName): void
+    {
+        $fullPath = self::UPLOAD_DIR . $fileName;
+        if (is_file($fullPath)) {
+            unlink($fullPath);
+        }
     }
 }

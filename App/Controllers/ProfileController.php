@@ -45,12 +45,17 @@ class ProfileController extends BaseController
             $this->app->getSession()->set('avatarError', $error);
             return $this->redirect($this->url('profile.index'));
         }
+        $profileUser = $this->findUser($request);
+        $oldAvatarPath = $profileUser->getAvatarPath();
 
         $fileName = $avatarStorage->upload($file);
 
-        $profileUser = $this->findUser($request);
         $profileUser->setAvatarPath($fileName);
         $profileUser->save();
+
+        if ($oldAvatarPath !== null) {
+            $avatarStorage->delete($oldAvatarPath);
+        }
 
         return $this->redirect($this->url('profile.index'));
     }

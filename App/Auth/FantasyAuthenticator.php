@@ -26,9 +26,13 @@ class FantasyAuthenticator extends SessionAuthenticator
          if (!$sessionUser->isLoggedIn()) {
             return $sessionUser;
          }
-         $userId = $sessionUser->getId();
-         $user = User::getOne($userId);
-         $this->appUser = new AppUser($user);
+
+         if ($this->appUser === null) {
+             $userId = $sessionUser->getId();
+             $user = User::getOne($userId);
+             $this->appUser = new AppUser($user);
+         }
+
          return $this->appUser;
      }
 }
