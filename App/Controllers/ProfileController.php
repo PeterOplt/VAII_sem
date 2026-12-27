@@ -18,13 +18,16 @@ class ProfileController extends BaseController
 
     public function index(Request $request): Response
     {
+        $session = $this->app->getSession();
+        $error = $session->get('avatarError');
+        $session->remove('avatarError');
 
-        $userId = $this->user->getIdentity()->getId();
-        $profileUser = User::getOne($userId);
+        $profileUser = $this->findUser($request);
         if ($profileUser === null) {
             throw new HttpException(404, 'Profil používateľa neexistuje');
         }
         return $this->html([
+            'error' => $error,
             'profileUser' => $profileUser,
         ]);
     }
@@ -34,13 +37,31 @@ class ProfileController extends BaseController
         if(!$request->isPost()) {
             throw new HttpException(405, 'Method not allowed');
         }
-
+        $avatarStorage = new AvatarStorage();
         $file = $request->file('avatar');
-        $error = (new AvatarStorage())->validate($file);
+        $error = $avatarStorage->validate($file);
+
         if ($error !== null) {
-            $this->app->getSession()->set('Avatarerror', $error);
-            return $this->redirect($this->url('home.index'));
+            $this->app->getSession()->set('avatarError', $error);
+            return $this->redirect($this->url('profile.index'));
         }
+
+        $fileName = $avatarStorage->upload($file);
+
+        $profileUser = $this->findUser($request);
+        $profileUser->setAvatarPath($fileName);
+        $profileUser->save();
+
         return $this->redirect($this->url('profile.index'));
+    }
+
+    private function findUser(Request $request): User
+    {
+        $userId = $this->user->getIdentity()->getId();
+        $user = User::getOne($userId);
+        if ($user === null) {
+            throw new HttpException(404, 'Používateľ neexistuje');
+        }
+        return $user;
     }
 }

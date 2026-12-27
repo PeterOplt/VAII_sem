@@ -1,7 +1,8 @@
 <?php
 
-    /** @var \App\Models\User $profileUser */
+/** @var \App\Models\User $profileUser */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var string|null $error */
 
 
 ?>
@@ -11,20 +12,32 @@
 
         <h1>Profil používateľa: <?= e($profileUser->getName()) ?></h1>
 
-        <form method="post" enctype="multipart/form-data" action="<?= e($link->url('profile.uploadAvatar')) ?>">
+        <form method="post" action="<?= e($link->url('profile.update')) ?>">
             <div class="mb-3">
                 <label for="name">Meno</label>
-                <input type="text" class="form-control" id="name" name="name" value="<?= e($profileUser->getName()) ?>">
+                <input type="text" class="form-control" id="name" name="name" value="<?= e($profileUser->getName()) ?>" readonly>
             </div>
 
             <div class="mb-3">
                 <label for="email">Email</label>
-                <input type="email" class="form-control" id="email" name="email" value="<?= e($profileUser->getEmail()) ?>">
+                <input type="email" class="form-control" id="email" name="email" value="<?= e($profileUser->getEmail()) ?>" readonly>
             </div>
 
+            <button type="submit" class="btn btn-primary mb-3">Uložiť zmeny</button>
+
+        </form>
+
+
+        <form class="mb-3" method="post" enctype="multipart/form-data" action="<?= e($link->url('profile.uploadAvatar')) ?>">
+            <?php if ($error !== null): ?>
+                <div class="alert alert-danger mb-3" role="alert">
+                    <?= e($error) ?>
+                </div>
+            <?php endif; ?>
             <div class="mb-3">
-                <input class="form-contol" type="file" name="avatar" accept="image/png, image/jpeg" >
-                <button type="submit" class="btn btn-primary">Nahrať nový avatar</button>
+                <label for="avatar">Zmena avataru</label>
+                <input class="form-control mb-3" type="file" name="avatar" accept="image/png, image/jpeg" required>
+                <button type="submit" class="btn btn-primary mb-3">Nahrať nový avatar</button>
             </div>
         </form>
     </div>
