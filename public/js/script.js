@@ -169,6 +169,22 @@ function initializePasswordMatch() {
     confirmPassword.addEventListener('input', check);
 }
 
+function initializeAvatarCheck() {
+    const input = document.getElementById('avatar');
+    if (!input) return;
+
+    input.addEventListener('change', () => {
+        const file = input.files[0];
+        let message = '';
+        if (file && file.type !== 'image/jpeg' && file.type !== 'image/png') {
+            message = 'Nepodporovaný formát súboru. Povolené sú len JPEG a PNG obrázky.';
+        }
+        input.setCustomValidity(message);
+        input.reportValidity();
+    });
+}
+
 document.addEventListener('DOMContentLoaded', initializeCountdown);
 document.addEventListener('DOMContentLoaded', initializePodiumPicker);
 document.addEventListener('DOMContentLoaded', initializePasswordMatch);
+document.addEventListener('DOMContentLoaded', initializeAvatarCheck);

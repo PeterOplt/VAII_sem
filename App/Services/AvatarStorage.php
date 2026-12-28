@@ -24,19 +24,19 @@ class AvatarStorage
     public function validate(?UploadedFile $file): ?string
     {
         if ($file === null) {
-            return 'No file uploaded.';
+            return 'Nie je vybraný žiadny súbor.';
         }
 
         if (!$file->isOk()) {
-            return 'File is damaged.';
+            return 'Subor sa nepodarilo nahrať. Skúste to znova.';
         }
 
         if ($file->getSize() > self::MAX_FILE_SIZE) {
-            return 'File size exceeds the maximum limit of 2 MB.';
+            return 'Velkosť súboru presahuje maximálnu povolenú veľkosť 2 MB.';
         }
         $realType = $this->getType($file);
         if (!isset(self::ALLOWED_MIME_TYPES[$realType])) {
-            return 'Invalid file type. Only JPEG and PNG are allowed.';
+            return 'Nepodporovaný formát súboru. Povolené sú len JPEG a PNG obrázky.';
         }
         return null; // No errors
     }
@@ -49,7 +49,7 @@ class AvatarStorage
         $fileName = bin2hex(random_bytes(16)) . '.' . $sufix;
         $filePath = self::UPLOAD_DIR . $fileName;
         if (!$file->store($filePath)) {
-            throw new \RuntimeException('Failed to store the uploaded file.');
+            throw new \RuntimeException('Nepodarilo sa uložiť súbor na server. Skúste to znova.');
         }
         return $fileName;
     }

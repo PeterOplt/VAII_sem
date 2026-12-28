@@ -36,7 +36,7 @@
             <?php endif; ?>
             <div class="mb-3">
                 <label for="avatar">Zmena avataru</label>
-                <input class="form-control mb-3" type="file" name="avatar" accept="image/png, image/jpeg" required>
+                <input class="form-control mb-3" type="file" name="avatar" accept="image/png, image/jpeg" id="avatar" required>
                 <button type="submit" class="btn btn-primary mb-3">Nahrať nový avatar</button>
             </div>
         </form>
