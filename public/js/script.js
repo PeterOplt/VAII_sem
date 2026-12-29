@@ -189,7 +189,43 @@ function initializeAvatarCheck() {
     });
 }
 
+//AJAX function to toggle favorite driver
+async function toggleFavorite(button) {
+    button.disabled = true;
+    try {
+        const response = await fetch('?c=drivers&a=toggleFavorite', {
+            method: 'POST',
+            headers: {Accept: 'application/json'},
+            body: new URLSearchParams({driverId: button.dataset.driverId})
+        });
+
+        if (response.redirected) {
+            window.location.href = response.url;
+            return;
+        }
+        if (!response.ok) {
+            throw new Error(`Chyba servera`);
+        }
+
+        const data = await response.json();
+        button.classList.toggle('favorite', data.isFavorite);
+    } catch (error) {
+        alert(`Nepodarilo sa zmeniť obľúbeného jazdca`);
+    } finally {
+        button.disabled = false;
+    }
+}
+
+function initializeFavoriteButtons() {
+    document.querySelectorAll(('.star-btn')).forEach(button => {
+        button.addEventListener('click', () => toggleFavorite(button));
+    });
+}
+
+// Initialize all features when the DOM is fully loaded
+
 document.addEventListener('DOMContentLoaded', initializeCountdown);
 document.addEventListener('DOMContentLoaded', initializePodiumPicker);
 document.addEventListener('DOMContentLoaded', initializePasswordMatch);
 document.addEventListener('DOMContentLoaded', initializeAvatarCheck);
+document.addEventListener('DOMContentLoaded', initializeFavoriteButtons);

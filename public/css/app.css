@@ -101,4 +101,22 @@
     font-size: 3rem;
 }
 
+.star-btn {
+    background-color: transparent;
+    border: none;
+    color: dimgrey;
+    font-size: 3rem;
+    cursor: pointer;
+}
+
+.star-btn.favorite {
+    background-color: transparent;
+    border: none;
+    color: gold;
+
+}
+
+.star-btn:hover {
+    text-decoration: underline;
+}
 
