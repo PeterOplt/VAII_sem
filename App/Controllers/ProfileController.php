@@ -60,6 +60,15 @@ class ProfileController extends BaseController
         return $this->redirect($this->url('profile.index'));
     }
 
+    public function update(Request $request): Response
+    {
+        if(!$request->isPost()) {
+            throw new HttpException(405, 'Method not allowed');
+        }
+
+        return $this->redirect($this->url('profile.index'));
+    }
+
     private function findUser(Request $request): User
     {
         $userId = $this->user->getIdentity()->getId();

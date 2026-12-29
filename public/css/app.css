@@ -88,3 +88,17 @@
     border-radius: 50%;
     object-fit: contain;
 }
+
+.f1-card {
+    transition: transform 0.2s;
+}
+
+.f1-card:hover {
+    transform: translateY(-5px);
+}
+
+.driver-number{
+    font-size: 3rem;
+}
+
+

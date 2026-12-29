@@ -172,6 +172,7 @@ function initializePasswordMatch() {
 function initializeAvatarCheck() {
     const input = document.getElementById('avatar');
     if (!input) return;
+    const sizeLimit = 2 * 1024 * 1024; // 2 MB
 
     input.addEventListener('change', () => {
         const file = input.files[0];
@@ -179,6 +180,10 @@ function initializeAvatarCheck() {
         if (file && file.type !== 'image/jpeg' && file.type !== 'image/png') {
             message = 'Nepodporovaný formát súboru. Povolené sú len JPEG a PNG obrázky.';
         }
+        if (file && file.size > sizeLimit) {
+            message = 'Veľkosť súboru presahuje maximálnu povolenú veľkosť 2 MB.';
+        }
+
         input.setCustomValidity(message);
         input.reportValidity();
     });
