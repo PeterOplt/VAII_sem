@@ -208,7 +208,8 @@ async function toggleFavorite(button) {
         }
 
         const data = await response.json();
-        button.classList.toggle('favorite', data.isFavorite);
+        button.classList.toggle('favorite', data.favorite);
+        button.setAttribute('aria-label', data.read ? 'Označiť ako neprečítané' : 'Označiť ako prečítané');
     } catch (error) {
         alert(`Nepodarilo sa zmeniť obľúbeného jazdca`);
     } finally {
