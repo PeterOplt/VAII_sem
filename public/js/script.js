@@ -209,7 +209,7 @@ async function toggleFavorite(button) {
 
         const data = await response.json();
         button.classList.toggle('favorite', data.favorite);
-        button.setAttribute('aria-label', data.read ? 'Odobrať z obľúbených' : 'Označiť ako obľúbeného');
+        button.setAttribute('aria-label', data.favorite ? 'Odobrať z obľúbených' : 'Označiť ako obľúbeného');
     } catch (error) {
         alert(`Nepodarilo sa zmeniť obľúbeného jazdca`);
     } finally {
@@ -223,6 +223,32 @@ function initializeFavoriteButtons() {
     });
 }
 
+
+function initializeRaceFilter() {
+    const form = document.querySelector('.race-filter');
+    const rows = document.querySelector('.race-rows');
+    if (!form || !rows) return;
+
+    async function updateRows() {
+        const params = new URLSearchParams(new FormData(form));
+        params.set('a','filter');
+        try {
+            const response = await fetch('?'+ params);
+            if(!response.ok) throw new Error('Chyba servera');
+            rows.innerHTML = await response.text();
+        } catch (error) {
+            alert('Nepodarilo sa načítať preteky');
+        }
+    }
+
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        updateRows();
+    });
+
+    form.elements.status.addEventListener('change', updateRows);
+}
+
 // Initialize all features when the DOM is fully loaded
 
 document.addEventListener('DOMContentLoaded', initializeCountdown);
@@ -230,3 +256,4 @@ document.addEventListener('DOMContentLoaded', initializePodiumPicker);
 document.addEventListener('DOMContentLoaded', initializePasswordMatch);
 document.addEventListener('DOMContentLoaded', initializeAvatarCheck);
 document.addEventListener('DOMContentLoaded', initializeFavoriteButtons);
+document.addEventListener('DOMContentLoaded', initializeRaceFilter);

@@ -7,7 +7,7 @@
 ?>
 <div class="my-5 f1-karta container card">
     <div class="card-body p-4 position-relative z-1">
-        <form method="get" class="row g-3 mb-4">
+        <form method="get" class="row g-3 mb-4 race-filter">
             <input type="hidden" name="c" value="calendar">
             <div>
                 <label for="text" class="form-label">Hľadať</label>
@@ -38,25 +38,8 @@
                 <th>Výsledky</th>
             </tr>
             </thead>
-            <tbody>
-            <?php foreach ($races as $race): ?>
-                <tr>
-                    <td><?= e($race->getName()) ?></td>
-                    <td><?= date('d.m.Y H:i', strtotime($race->getRaceDate())) ?></td>
-                    <td><?= e($race->getCountry()) ?></td>
-                    <td><?= e($race->getCircuitName()) ?></td>
-                    <td><?= e($race->getLaps()) ?></td>
-                    <td>
-                        <?php if ($race->hasResult()) { ?>
-                            <?= e($race->getResultDriverP1()->getFullName()) ?>, <?= e($race->getResultDriverP2()->getFullName()) ?>, <?= e($race->getResultDriverP3()->getFullName()) ?>
-                        <?php } elseif ($race->raceEnded()) { ?>
-                            <?= 'Výsledky nie sú k dispozícii' ?>
-                        <?php } else { ?>
-                            <?= 'Nadchádzajúce' ?>
-                        <?php } ?>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
+            <tbody class="race-rows">
+                <?php require __DIR__ . '/rows.view.php'; ?>
             </tbody>
         </table>
     </div>

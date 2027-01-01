@@ -16,7 +16,7 @@ class CalendarController extends BaseController
             $status = 'all';
         }
         return $this->html([
-            'races' => $this->findRace($text, $status),
+            'races' => $this->findRaces($text, $status),
             'text' => $text,
             'status' => $status
         ]);
@@ -30,7 +30,7 @@ class CalendarController extends BaseController
      * @param string $status
      * @return array
      */
-    private function findRace(string $text, string $status) : array {
+    private function findRaces(string $text, string $status) : array {
         $conditions = [];
         $params = [];
 
@@ -41,11 +41,26 @@ class CalendarController extends BaseController
         }
 
         if($status === 'upcoming') {
-            $conditions[] = 'raceDate > NOW()';
+            $conditions[] = 'raceDate > ?';
+            $params[] = date('Y-m-d H:i:s');
         } elseif ($status === 'past') {
-            $conditions[] = 'raceDate < NOW()';
+            $conditions[] = 'raceDate < ?';
+            $params[] = date('Y-m-d H:i:s');
         }
         $where = $conditions ? implode(' AND ', $conditions) : null;
         return Race::getAll($where, $params, 'raceDate ASC');
+    }
+
+    public function filter(Request $request) : Response
+    {
+        $text = trim((string)$request->get('text'));
+        $status = $request->get('status');
+        if (!in_array($status, ['all', 'upcoming', 'past'], true)) {
+            $status = 'all';
+        }
+
+        return $this->html([
+            'races' => $this->findRaces($text, $status),
+        ]);
     }
 }
