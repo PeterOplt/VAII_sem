@@ -6,7 +6,7 @@
 
 
 ?>
-<div class="f1-karta p-4 position-relative">
+<div class="f1-karta p-4 position-relative my-5 container">
     <div class="position-relative z-1">
         <img src="<?= e($profileUser->getAvatarUrl()) ?>" alt="Avatar" class="img-profile-avatar">
 

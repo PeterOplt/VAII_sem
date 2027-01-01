@@ -5,7 +5,7 @@
 /** @var array $favoriteDriversIds */
 ?>
 
-<div class="m-3 p-5 f1-karta">
+<div class="m-3 p-5 my-5 f1-karta">
     <h1>Zoznam jazdcov</h1>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
         <?php foreach ($drivers as $driver) : ?>

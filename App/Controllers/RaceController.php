@@ -18,7 +18,7 @@ class RaceController extends BaseController
 
     public function index(Request $request): Response
     {
-        $races = Race::getAll();
+        $races = Race::getAll(null,[], 'raceDate ASC');
         return $this->html([
             'races' => $races,
         ]);
