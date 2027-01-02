@@ -1,10 +1,10 @@
 <?php
 
-/** @var \App\Models\Race $race */
+/** @var string[] $errors */
+/** @var array<string, mixed> $values */
 /** @var \Framework\Support\LinkGenerator $link */
 
-$raceDate = $race->getRaceDate();
-$raceDateValue = $raceDate !== null ? date('Y-m-d\TH:i', strtotime($raceDate)) : '';
+$isEdit = !empty($values['id']);
 ?>
 
 <div class="py-5">
@@ -12,10 +12,27 @@ $raceDateValue = $raceDate !== null ? date('Y-m-d\TH:i', strtotime($raceDate)) :
         <div class="col-12 col-lg-8">
             <div class="card f1-karta">
                 <div class="card-body position-relative z-1">
-                    <h1 class="f1-font text-uppercase">Upraviť pretek</h1>
+                    <?php if ($isEdit) { ?>
+                        <h1 class="f1-font text-uppercase">Upraviť pretek</h1>
+                    <?php } else { ?>
+                        <h1 class="f1-font text-uppercase">Pridať pretek</h1>
+                    <?php } ?>
+
+
+                    <?php if (!empty($errors)) : ?>
+                        <div class="alert alert-danger" role="alert">
+                            <ul class="mb-0">
+                                <?php foreach ($errors as $error) : ?>
+                                    <li><?= e($error) ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    <?php endif; ?>
 
                     <form method="post" action="<?= e($link->url('race.save')) ?>">
-                        <input type="hidden" name="id" value="<?= e($race->getId()) ?>">
+                        <?php if ($isEdit) :?>
+                            <input type="hidden" name="id" value="<?= e($values['id']) ?>">
+                        <?php endif;?>
 
                         <div class="row g-3">
                             <div class="col-12">
@@ -25,7 +42,7 @@ $raceDateValue = $raceDate !== null ? date('Y-m-d\TH:i', strtotime($raceDate)) :
                                     class="form-control"
                                     id="name"
                                     name="name"
-                                    value="<?= e($race->getName()) ?>"
+                                    value="<?= e($values['name'] ?? '') ?>"
                                     maxlength="255"
                                     required
                                     autofocus
@@ -39,7 +56,7 @@ $raceDateValue = $raceDate !== null ? date('Y-m-d\TH:i', strtotime($raceDate)) :
                                     class="form-control"
                                     id="country"
                                     name="country"
-                                    value="<?= e($race->getCountry()) ?>"
+                                    value="<?= e($values['country'] ?? '') ?>"
                                     maxlength="100"
                                     required
                                 >
@@ -52,7 +69,7 @@ $raceDateValue = $raceDate !== null ? date('Y-m-d\TH:i', strtotime($raceDate)) :
                                     class="form-control"
                                     id="location"
                                     name="location"
-                                    value="<?= e($race->getLocation()) ?>"
+                                    value="<?= e($values['location'] ?? '') ?>"
                                     maxlength="255"
                                     required
                                 >
@@ -65,7 +82,7 @@ $raceDateValue = $raceDate !== null ? date('Y-m-d\TH:i', strtotime($raceDate)) :
                                     class="form-control"
                                     id="circuitName"
                                     name="circuitName"
-                                    value="<?= e($race->getCircuitName()) ?>"
+                                    value="<?= e($values['circuitName'] ?? '') ?>"
                                     maxlength="255"
                                     required
                                 >
@@ -78,7 +95,7 @@ $raceDateValue = $raceDate !== null ? date('Y-m-d\TH:i', strtotime($raceDate)) :
                                     class="form-control"
                                     id="raceDate"
                                     name="raceDate"
-                                    value="<?= e($raceDateValue) ?>"
+                                    value="<?= e($values['raceDate'] ?? '') ?>"
                                     required
                                 >
                             </div>
@@ -90,8 +107,9 @@ $raceDateValue = $raceDate !== null ? date('Y-m-d\TH:i', strtotime($raceDate)) :
                                     class="form-control"
                                     id="laps"
                                     name="laps"
-                                    value="<?= e($race->getLaps()) ?>"
+                                    value="<?= e($values['laps'] ?? '') ?>"
                                     min="1"
+                                    max="100"
                                     required
                                 >
                             </div>
@@ -103,13 +121,17 @@ $raceDateValue = $raceDate !== null ? date('Y-m-d\TH:i', strtotime($raceDate)) :
                                     id="description"
                                     name="description"
                                     rows="5"
-                                    maxlength="65535"
-                                ><?= e($race->getDescription()) ?></textarea>
+                                    maxlength="5000"
+                                ><?= e($values['description'] ?? '') ?></textarea>
                             </div>
                         </div>
 
                         <div class="d-flex gap-2 mt-4">
-                            <button type="submit" class="btn btn-primary">Uložiť zmeny</button>
+                            <?php if ($isEdit) { ?>
+                                <button type="submit" class="btn btn-primary">Uložiť zmeny</button>
+                            <?php } else { ?>
+                                <button type="submit" class="btn btn-primary">Uložiť pretek</button>
+                            <?php } ?>
                             <a href="<?= e($link->url('race.index')) ?>" class="btn btn-secondary">Zrušiť</a>
                         </div>
                     </form>

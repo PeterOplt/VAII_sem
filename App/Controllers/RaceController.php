@@ -32,12 +32,26 @@ class RaceController extends BaseController
      */
     public function edit(Request $request): Response
     {
-        return $this->html(['race' => $this->findRace($request)]);
+        $race = $this->findRace($request);
+
+        return $this->html([
+            'errors' => [],
+            'values' => [
+                'id' => $race->getId(),
+                'name' => $race->getName(),
+                'country' => $race->getCountry(),
+                'location' => $race->getLocation(),
+                'circuitName' => $race->getCircuitName(),
+                'raceDate' => date(Race::DATE_FORMAT, strtotime($race->getRaceDate())),
+                'laps' => $race->getLaps(),
+                'description' => $race->getDescription(),
+            ],
+        ], 'form');
     }
 
     public function add(Request $request): Response
     {
-        return $this->html(['race' => new Race()]);
+        return $this->html(['errors' => [], 'values' => []], 'form');
     }
 
     public function delete(Request $request): Response
@@ -56,10 +70,19 @@ class RaceController extends BaseController
             throw new HttpException(405, 'Method not allowed');
         }
         $race = (int)$request->value('id') > 0 ? $this->findRace($request) : new Race();
+
+        $errors = Race::validate($request->post());
+        if (!empty($errors)) {
+            return $this->html([
+                'errors' => $errors,
+                'values' => array_filter($request->post(), 'is_string'),
+            ], 'form');
+        }
         $race->setFromRequest($request);
         $race->save();
         return $this->redirect($this->url('race.index'));
     }
+
 
     private function findRace(Request $request): Race
     {

@@ -15,7 +15,7 @@ class Prediction extends Model
     protected ?int $pointsEarned = 0;
     protected ?string $createdAt = null;
 
-    protected static ?array $fillable = ['predictedP1DriverId', 'predictedP2DriverId', 'predictedP3DriverId', 'raceId', 'cratedAt'];
+    protected static ?array $fillable = ['predictedP1DriverId', 'predictedP2DriverId', 'predictedP3DriverId', 'raceId'];
 
     public function getId(): ?int
     {
@@ -132,12 +132,23 @@ class Prediction extends Model
         return $predictions[0] ?? null;
     }
 
-    public function hasValidDrivers(): bool
+    public static function validate(array $data): ?string
     {
-        $drivers = [$this->predictedP1DriverId, $this->predictedP2DriverId, $this->predictedP3DriverId];
-        if (in_array(null, $drivers, true)) {
-            return false;
+        $ids = [];
+        foreach (['predictedP1DriverId', 'predictedP2DriverId', 'predictedP3DriverId'] as $key) {
+            $id = filter_var($data[$key] ?? null, FILTER_VALIDATE_INT);
+            if ($id === false || Driver::getOne($id) === null) {
+                return "Vyber platného jazdca";
+            }
+            $ids[] = $id;
         }
-        return count(array_unique($drivers)) === 3;
+        if (count(array_unique($ids)) !== count($ids)) {
+            return "Vyber troch rôznych jazdcov";
+        }
+
+        if (filter_var($data['raceId'] ?? null, FILTER_VALIDATE_INT ) === false) {
+            return "Neplatné preteky";
+        }
+        return null;
     }
 }

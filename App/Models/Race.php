@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use Framework\Core\Model;
-
+use DateTime;
 class Race extends Model
 {
     const DEADLINE_DIFF = 600;
+    const DATE_FORMAT = 'Y-m-d\TH:i';
 
     protected ?int $id = null;
     protected ?string $name = null;
@@ -184,5 +185,42 @@ class Race extends Model
     public function getPredictions(): array
     {
         return $this->getAllRelated(Prediction::class, 'raceId');
+    }
+
+    public static function validate(array $data) : array
+    {
+        $errors = [];
+
+        $textFields = [
+            'name' => ['label' => 'Názov pretekov', 'maxLength' => 255],
+            'country' => ['label' => 'Krajina', 'maxLength' => 100],
+            'location' => ['label' => 'Lokalita', 'maxLength' => 255],
+            'circuitName' => ['label' => 'Názov okruhu', 'maxLength' => 255]
+        ];
+
+        foreach ($textFields as $field => $constraints) {
+            $value = $data[$field] ?? null;
+            if (!is_string($value) || trim($value) === '' || mb_strlen($value) > $constraints['maxLength']) {
+                $errors[] = "{$constraints['label']}: povinne pole, najviac {$constraints['maxLength']} znakov.";
+            }
+        }
+
+        $description = $data['description'] ?? '';
+        if (!is_string($description) || mb_strlen($description) > 5000) {
+            $errors[] = 'Popis pretekov môže mať maximálne 5000 znakov.';
+        }
+
+        $laps = filter_var($data['laps'] ?? null, FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1, 'max_range' => 100]]);
+        if ($laps === false) {
+            $errors[] = 'Počet kôl musí byť celé číslo medzi 1 až 100.';
+        }
+
+        $rawDate = $data['raceDate'] ?? null;
+        $date = is_string($rawDate) ? DateTime::createFromFormat(self::DATE_FORMAT, $rawDate) : false;
+        if ($date === false || $date->format(self::DATE_FORMAT) !== $rawDate) {
+            $errors[] = 'Zadajte platný dátum a čas pretekov.';
+        }
+        return $errors;
     }
 }

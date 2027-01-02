@@ -10,6 +10,7 @@ use App\Models\Driver;
 use App\Models\Prediction;
 use App\Models\User;
 use Framework\Http\HttpException;
+
 class FantasyController extends BaseController
 {
 
@@ -73,7 +74,23 @@ class FantasyController extends BaseController
         if(!$request->isPost()) {
             throw new HttpException(405, 'Method not allowed');
         }
-        $prediction = (int)$request->value('id') > 0 ? $this->findOwnPrediction((int)$request->value('id')) : new Prediction();
+        $id = (int)$request->value('id');
+        if($id > 0) {
+            $prediction = $this->findOwnPrediction($id);
+            if ($prediction->getRace()?->predictionClosed()) {
+                $this->app->getSession()->set('predictionError', 'Predikcia sa nedá uložiť, pretože predikcie sú uzatvorené.');
+                return $this->redirect($this->url('fantasy.index'));
+            }
+        } else {
+            $prediction = new Prediction();
+        }
+
+        $error = Prediction::validate($request->post());
+        if ($error !== null) {
+            $this->app->getSession()->set('predictionError', $error);
+            return $this->redirect($this->url('fantasy.index'));
+        }
+
         $prediction->setFromRequest($request);
         $prediction->setUserId($this->getCurrentUserId());
 
@@ -84,8 +101,6 @@ class FantasyController extends BaseController
             $error = 'Predikcia sa nedá uložiť, pretože preteky neexistujú.';
         } else if($race->predictionClosed()) {
             $error = 'Predikcia sa nedá uložiť, pretože predikcie sú uzatvorené.';
-        } else if (!$prediction->hasValidDrivers()) {
-            $error = 'Vyber troch rôznych jazdcov';
         } else {
             $existing = Prediction::findForUserAndRace($this->getCurrentUserId(), $prediction->getRaceId());
             if ($existing !== null && $existing->getId() !== $prediction->getId()) {
